@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plăți Victory Cup</title>
+  <link rel="stylesheet" href="styleplati.css" />
+  <link rel="stylesheet" href="../components/confirm-payment-modal.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <main class="payments-page">
+      <section class="hero-card">
+        <div class="hero-topbar">
+          <span class="status-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            Payments Dashboard
+          </span>
+
+          <button
+            type="button"
+            class="back-btn back-btn-top"
+            onclick="window.location.href='../index.html' + window.location.search"
+          >
+            Înapoi la înscriere
+          </button>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-text">
+            <p class="eyebrow">Centralizare plăți</p>
+            <h1>Plăți Victory Cup</h1>
+            <p class="hero-description">
+              Vizualizare rapidă a echipelor înscrise și a sumelor colectate pentru clubul selectat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-label">Club</span>
+          <strong id="club-name" class="summary-value">—</strong>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-label">SPORITVI</span>
+          <strong id="total-entries" class="summary-value">0</strong>
+        </article>
+
+        <article class="summary-card summary-card-highlight">
+          <span class="summary-label">Total de încasat</span>
+          <strong id="total-suma" class="summary-value">0 RON</strong>
+        </article>
+      </section>
+
+      <section class="table-card">
+        <div class="table-header">
+          <div class="toolbar">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Caută după numele echipei..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div>
+            <p class="section-kicker">Detalii</p>
+            <h2>Lista plăților</h2>
+          </div>
+
+          <span id="table-status" class="table-status">Se încarcă...</span>
+        </div>
+
+        <div id="feedbackMessage" class="feedback-message hidden"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nume sportiv</th>
+                <th>Suma</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">◎</div>
+          <h3>Nu există plăți disponibile</h3>
+          <p>Nu au fost găsite înregistrări pentru clubul selectat.</p>
+        </div>
+
+        <div class="bottom-actions">
+          <button
+            type="button"
+            class="back-btn"
+            onclick="window.location.href='../index.html' + window.location.search"
+          >
+            Înapoi
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confirm-modal-container"></div>
+
+  <script type="module" src="./scriptPlatiEchipe.js"></script>
+</body>
+</html>

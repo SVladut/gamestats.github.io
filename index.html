@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Înscriere Victory Cup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <main class="registration-page">
+      <section class="hero-card">
+        <div class="hero-topbar">
+          <span class="event-badge">
+            <span class="live-dot" aria-hidden="true"></span>Dashboard Live
+          </span>
+
+          <div class="payment-links">
+            <a id="plati-sportivi-btn" class="payment-btn" href="#">Plăți Sportivi</a>
+            <a id="plati-echipe-btn" class="payment-btn" href="#">Plăți Echipe</a>
+          </div>
+        </div>
+
+        <div class="hero-brand">
+          <img src="./utils/logo.png" alt="Logo Victory Cup" class="hero-logo" />
+          <div class="hero-text">
+            <p class="eyebrow">Formular de înscriere</p>
+            <h1>ÎNSCRIERE VICTORY CUP</h1>
+          </div>
+          <img src="./utils/logo.png" alt="Logo Victory Cup" class="hero-logo hero-logo-right" />
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Pasul 1</p>
+            <h2>Date generale</h2>
+          </div>
+          <div class="step-indicator">
+            <span class="step active"></span>
+            <span class="step active"></span>
+            <span class="step"></span>
+          </div>
+        </div>
+
+        <div class="top-grid">
+          <div class="field-group">
+            <label for="club">Club</label>
+            <input type="text" id="club" class="club-input" placeholder="Club" readonly required />
+          </div>
+
+          <div class="field-group">
+            <label for="type">Tip înscriere</label>
+
+            <div class="entry-toggle" id="entryToggle" aria-label="Tip înscriere">
+              <div class="entry-toggle-slider" id="entryToggleSlider"></div>
+
+              <button
+                type="button"
+                class="entry-toggle-option active"
+                data-type="sportiv"
+                aria-pressed="true"
+              >
+                <span class="entry-toggle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+                  </svg>
+                </span>
+                <span class="entry-toggle-text">
+                  <span class="entry-toggle-title">Sportiv</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="entry-toggle-option"
+                data-type="echipa"
+                aria-pressed="false"
+              >
+                <span class="entry-toggle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <span class="entry-toggle-text">
+                  <span class="entry-toggle-title">Echipă</span>
+                </span>
+              </button>
+            </div>
+
+            <select id="type" class="hidden-select" aria-hidden="true">
+              <option value="sportiv" selected>Sportiv</option>
+              <option value="echipa">Echipă</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="karateForm">
+          <!-- SPORTIV -->
+          <section id="sportivFields" class="form-panel active-panel">
+            <div class="section-header inner">
+              <div>
+                <p class="section-kicker">Pasul 2</p>
+                <h2>Detalii sportiv</h2>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="genderSportiv">Gen</label>
+                <select id="genderSportiv" name="genderSportiv" required>
+                  <option value="" disabled selected>Selectează genul</option>
+                  <option value="Masculin">Masculin</option>
+                  <option value="Feminin">Feminin</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="name">Nume și prenume</label>
+                <input type="text" id="name" name="name" placeholder="Ex: Popescu Andrei" required />
+              </div>
+
+              <div class="field-group">
+                <label for="age">Vârstă</label>
+                <input type="number" id="age" name="age" placeholder="Ex: 14" min="1" required />
+              </div>
+
+              <div class="field-group">
+                <label for="kg">Greutate</label>
+                <input type="number" id="kg" name="kg" placeholder="Ex: 48" min="1" required />
+              </div>
+
+              <div class="field-group field-group-full">
+                <label for="kyu">Grad</label>
+                <select id="kyu" name="kyu" required>
+                  <option value="" disabled selected>Selectează gradul</option>
+                  <optgroup label="Kyu">
+                    <option value="10 Kyu">10 Kyu</option>
+                    <option value="9 Kyu">9 Kyu</option>
+                    <option value="8 Kyu">8 Kyu</option>
+                    <option value="7 Kyu">7 Kyu</option>
+                    <option value="6 Kyu">6 Kyu</option>
+                    <option value="5 Kyu">5 Kyu</option>
+                    <option value="4 Kyu">4 Kyu</option>
+                    <option value="3 Kyu">3 Kyu</option>
+                    <option value="2 Kyu">2 Kyu</option>
+                    <option value="1 Kyu">1 Kyu</option>
+                  </optgroup>
+                  <optgroup label="Dan">
+                    <option value="1 Dan">1 Dan</option>
+                    <option value="2 Dan">2 Dan</option>
+                    <option value="3 Dan">3 Dan</option>
+                    <option value="4 Dan">4 Dan</option>
+                    <option value="5 Dan">5 Dan</option>
+                    <option value="6 Dan">6 Dan</option>
+                    <option value="7 Dan">7 Dan</option>
+                    <option value="8 Dan">8 Dan</option>
+                    <option value="9 Dan">9 Dan</option>
+                    <option value="10 Dan">10 Dan</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-header inner section-space-top">
+              <div>
+                <p class="section-kicker">Pasul 3</p>
+                <h2>Probe individuale</h2>
+              </div>
+            </div>
+
+            <div class="probes-grid">
+              <label class="probe-tile">
+                <input type="checkbox" name="probaSportiv" value="traseu" />
+                <span class="probe-check"></span>
+                <span class="probe-content">
+                  <span class="probe-name">Traseu</span>
+                  <span class="probe-meta">Probă individuală</span>
+                </span>
+              </label>
+
+              <label class="probe-tile">
+                <input type="checkbox" name="probaSportiv" value="makiwara" />
+                <span class="probe-check"></span>
+                <span class="probe-content">
+                  <span class="probe-name">Joc tehnic</span>
+                  <span class="probe-meta">Probă individuală</span>
+                </span>
+              </label>
+
+              <label class="probe-tile">
+                <input type="checkbox" name="probaSportiv" value="kata" />
+                <span class="probe-check"></span>
+                <span class="probe-content">
+                  <span class="probe-name">Kata</span>
+                  <span class="probe-meta">Probă individuală</span>
+                </span>
+              </label>
+
+              <label class="probe-tile">
+                <input type="checkbox" name="probaSportiv" value="kumite" />
+                <span class="probe-check"></span>
+                <span class="probe-content">
+                  <span class="probe-name">Kumite</span>
+                  <span class="probe-meta">Probă individuală</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ECHIPA -->
+          <section id="echipaFields" class="form-panel hidden-panel">
+            <div class="section-header inner">
+              <div>
+                <p class="section-kicker">Pasul 2</p>
+                <h2>Detalii echipă</h2>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="genderEchipa">Gen echipă</label>
+                <select id="genderEchipa" name="genderEchipa">
+                  <option value="" disabled selected>Selectează genul echipei</option>
+                  <option value="Masculin">Masculin</option>
+                  <option value="Feminin">Feminin</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="teamEventType">Probă echipă</label>
+
+                <div class="entry-toggle" id="teamEventToggle" aria-label="Probă echipă">
+                  <div class="entry-toggle-slider" id="teamEventToggleSlider"></div>
+
+                  <button
+                    type="button"
+                    class="entry-toggle-option active"
+                    data-team-event="kata_echipe"
+                    aria-pressed="true"
+                  >
+                    <span class="entry-toggle-text">
+                      <span class="entry-toggle-title">Kata echipe</span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="entry-toggle-option"
+                    data-team-event="kumite_echipe"
+                    aria-pressed="false"
+                  >
+                    <span class="entry-toggle-text">
+                      <span class="entry-toggle-title">Kumite echipe</span>
+                    </span>
+                  </button>
+                </div>
+
+                <select id="teamEventType" class="hidden-select" aria-hidden="true">
+                  <option value="kata_echipe" selected>Kata echipe</option>
+                  <option value="kumite_echipe">Kumite echipe</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="teamValidationInfo" class="team-validation-info" aria-live="polite">
+              Kata echipe necesită 3 sportivi.
+            </div>
+
+            <div class="team-grid" id="teamMembersContainer">
+              <!-- generat din JS -->
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span>Trimite înscrierea</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="popupModal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="close-btn" type="button" aria-label="Închide">&times;</button>
+      <div class="modal-icon">✓</div>
+      <h3>Mesaj</h3>
+      <p id="popupText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
